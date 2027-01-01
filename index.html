@@ -1034,7 +1034,7 @@
 (function(){
   "use strict";
   // Contact form — submissions are emailed to info@emeraldcoastcameraguy.com
-  // via the FormSubmit AJAX endpoint (no page redirect). The thanks note is
+  // via the Web3Forms API (no page redirect). The thanks note is
   // shown only after the endpoint confirms success; on failure the form
   // stays filled and a fallback line appears under it.
   var form = document.getElementById("contact-form");
@@ -1058,13 +1058,13 @@
     if(errEl){ errEl.textContent = ""; errEl.classList.remove("show"); }
     var nameVal = name.value.trim();
     var payload = {
+      access_key: "08e8b7cf-0c98-4761-818c-0f655b6667ca",
       name: nameVal,
       phone: phone.value.trim(),
       email: email.value.trim(),
       message: msg.value.trim(),
-      _subject: nameVal ? "Website contact — " + nameVal : "Website contact",
-      _template: "table",
-      _honey: honey ? honey.value : ""
+      subject: nameVal ? "Website contact — " + nameVal : "Website contact",
+      botcheck: honey ? !!honey.value : false
     };
     var btn = form.querySelector('button[type="submit"]');
     var btnText = btn ? btn.textContent : "";
@@ -1078,7 +1078,7 @@
         errEl.classList.add("show");
       }
     }
-    fetch("https://formsubmit.co/ajax/info@emeraldcoastcameraguy.com", {
+    fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(payload)
